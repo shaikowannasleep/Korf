@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Korf Release Hub · Cổng phát hành Binary nội bộ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"> <!-- taste-skill-ignore: style face IBM Plex Mono -->
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="shell">
+    <!-- Left Sidebar (L-frame chrome) -->
+    <aside class="sidebar" id="sidebar" aria-label="Danh mục kho phát hành">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M10 2L17 6V14L10 18L3 14V6L10 2Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+          <path d="M10 10V18M10 10L17 6M10 10L3 6" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">Korf Release Hub</span>
+          <span class="brand-scope">Binary Distribution</span>
+        </div>
+      </div>
+
+      <div class="group-label">Kho phát hành nội bộ</div>
+      <div id="pinned-repos" role="navigation" aria-label="Kho đã ghim"></div>
+
+      <div class="group-label">Tra cứu gần đây</div>
+      <div id="recent-repos" role="navigation" aria-label="Kho tra cứu gần đây"></div>
+
+      <div class="sidebar-foot">
+        <div class="arch-note" id="arch-status">Tách biệt mã nguồn: chỉ công khai gói cài đặt đã biên dịch.</div>
+      </div>
+    </aside>
+    <div class="backdrop hidden" id="backdrop"></div>
+
+    <!-- Top Bar (48px on same ground, no divider rule) -->
+    <header class="topbar">
+      <button type="button" class="menu-btn" id="menu-btn" aria-label="Mở danh mục kho">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor">
+          <path d="M2 4h12M2 8h12M2 12h12" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <form class="repo-form" id="repo-form" aria-label="Dán đường dẫn Git để tải Release">
+        <div class="repo-input-group">
+          <svg class="repo-input-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true">
+            <path d="M6.8 9.2a2.5 2.5 0 0 0 3.5 0l2-2a2.5 2.5 0 0 0-3.5-3.5L7.7 4.8" stroke-linecap="round"/>
+            <path d="M9.2 6.8a2.5 2.5 0 0 0-3.5 0l-2 2a2.5 2.5 0 0 0 3.5 3.5l1.1-1.1" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="text"
+            id="repo-input"
+            class="repo-input"
+            aria-label="Đường dẫn kho Git hoặc owner/repo"
+            placeholder="Dán link GitHub (vd: https://github.com/shaikowannasleep/Korf)"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <button type="submit" class="repo-submit">Mở kho</button>
+        </div>
+      </form>
+
+      <div class="topbar-right">
+        <span class="stamp" id="freshness-stamp">Đã đồng bộ</span>
+        <button type="button" class="btn sm" id="refresh-btn" aria-label="Làm mới dữ liệu từ GitHub">Làm mới</button>
+      </div>
+    </header>
+
+    <!-- Main White Sheet (inset 8px, 16px radius, 1px border, no shadow) -->
+    <main class="sheet" id="main-sheet">
+      <!-- Notice Banner -->
+      <div class="notice-bar" style="margin-bottom: 16px;">
+        <span><strong>Thông báo đổi tên chính thức:</strong> Dự án nay mang tên <strong>Korf</strong> (lệnh chạy <span class="mono">korf</span>). Mọi bản phát hành từ nay được đăng tại <span class="mono">shaikowannasleep/Korf</span>.</span>
+      </div>
+      <!-- Error / Status Banner -->
+      <div id="status-banner" class="hidden" style="margin-bottom: 16px;"></div>
+
+      <!-- Title Row -->
+      <div class="title-row">
+        <div class="title-main">
+          <div class="title-head">
+            <h1 id="page-title">shaikowannasleep/Korf</h1>
+            <span class="pill pos" id="release-tag-pill">v0.1.0 · Mới nhất</span>
+            <span class="pill" id="source-shield-pill">Chỉ Binary · Ẩn Source</span>
+          </div>
+          <p class="title-sub" id="page-finding">Gói cài đặt Korf biên dịch sẵn cho Ubuntu/Debian x86_64, không đính kèm mã nguồn.</p>
+        </div>
+
+        <div class="title-actions">
+          <button type="button" class="btn" id="copy-share-btn">Sao chép link cài</button>
+          <a class="btn primary" id="primary-download-btn" href="#assets">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true">
+              <path d="M8 2.5v7.5m0 0L5 7m3 3 3-3M3 12.5h10" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span id="primary-download-label">Tải korf_0.1.0_amd64.deb (4,5 MB)</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs (2px --accent underline) -->
+      <div class="tabs" role="tablist" aria-label="Chế độ xem phát hành">
+        <button type="button" class="tab-btn" role="tab" data-tab="overview" aria-selected="true">Bản phát hành &amp; Changelog</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="history" aria-selected="false" id="tab-history-label">Lịch sử phiên bản (1)</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="publish" aria-selected="false">Quy trình đẩy bản mới</button>
+      </div>
+
+      <!-- TAB 1: Overview (Release + Lightweight Changelog + Binary Assets) -->
+      <section id="view-overview" class="stack" role="tabpanel">
+        <!-- Divided KPI Strip -->
+        <div class="kpis" aria-label="Thông số bản phát hành hiện tại">
+          <div class="kpi">
+            <div class="kpi-label">Phiên bản đang chọn</div>
+            <div class="kpi-value lead mono" id="kpi-version">v0.1.0</div>
+            <div class="kpi-sub" id="kpi-published">Phát hành hôm nay · kênh ổn định</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Dung lượng gói khuyên dùng</div>
+            <div class="kpi-value num" id="kpi-size">4,53<span class="kpi-unit">MB</span></div>
+            <div class="kpi-sub" id="kpi-size-sub">korf_0.1.0_amd64.deb</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Gói tệp đính kèm</div>
+            <div class="kpi-value num" id="kpi-assets-count">4<span class="kpi-unit">tệp</span></div>
+            <div class="kpi-sub" id="kpi-downloads">0 lượt tải tích lũy</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Kiểm định mã nguồn</div>
+            <div class="kpi-value num" id="kpi-leaks">0<span class="kpi-unit">tệp code</span></div>
+            <div class="kpi-sub"><span class="pos">Đã ẩn source</span> · SHA-256 hợp lệ</div>
+          </div>
+        </div>
+
+        <!-- Row 1: Lightweight Changelog (8 cols) + Quick Install & Integrity (4 cols) -->
+        <div class="grid-12">
+          <article class="panel span-8" aria-labelledby="changelog-heading">
+            <div class="panel-head">
+              <h2 id="changelog-heading">Changelog tóm tắt</h2>
+              <span class="panel-meta mono" id="changelog-meta">Tag v0.1.0</span>
+            </div>
+            <div class="changelog-body" id="changelog-content"></div>
+            <div class="changelog-foot">
+              <span id="changelog-author">Đăng bởi shaikowannasleep</span>
+              <a id="github-release-link" href="https://github.com/shaikowannasleep/Korf/releases/tag/v0.1.0" target="_blank" rel="noopener" style="color: var(--accent); font-weight: 500;">Mở trang GitHub Release</a>
+            </div>
+          </article>
+
+          <aside class="panel span-4" aria-labelledby="install-heading">
+            <div class="panel-head">
+              <h2 id="install-heading">Cài đặt 1 dòng</h2>
+              <span class="panel-meta">Terminal</span>
+            </div>
+
+            <div class="cmd-block">
+              <div class="segmented" role="group" aria-label="Phương thức cài đặt">
+                <button type="button" data-cmd-mode="deb" aria-pressed="true">Hệ thống (.deb)</button>
+                <button type="button" data-cmd-mode="user" aria-pressed="false">User (~/.local)</button>
+                <button type="button" data-cmd-mode="verify" aria-pressed="false">SHA-256</button>
+              </div>
+
+              <div class="cmd-box">
+                <code class="cmd-code" id="install-cmd-text">curl -fsSL https://raw.githubusercontent.com/shaikowannasleep/Korf/main/install.sh | bash</code>
+                <button type="button" class="cmd-copy" id="copy-cmd-btn">Chép</button>
+              </div>
+            </div>
+
+            <div class="kv-list" aria-label="Chi tiết kiểm chứng gói">
+              <div class="kv-row">
+                <span class="kv-key">Kho phân phối</span>
+                <span class="kv-val mono" id="kv-repo">shaikowannasleep/Korf</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">Kiến trúc hỗ trợ</span>
+                <span class="kv-val" id="kv-arch">Linux x86_64 (Ubuntu / Debian)</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">Trạng thái mã nguồn</span>
+                <span class="kv-val" id="kv-privacy">Tách riêng ở repo Private</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">Tệp băm đối chiếu</span>
+                <span class="kv-val mono" id="kv-checksum">SHA256SUMS.txt</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Row 2: Binary Assets Table (8 cols) + Asset Footprint Chart (4 cols) -->
+        <div class="grid-12" id="assets">
+          <section class="panel span-8" aria-labelledby="assets-heading">
+            <div class="panel-head">
+              <h2 id="assets-heading">Gói cài đặt trong bản này</h2>
+              <span class="panel-meta" id="assets-summary">4 tệp đính kèm · 16,12 MB tổng</span>
+            </div>
+
+            <div class="toolbar">
+              <input type="search" id="asset-filter" class="filter-input" aria-label="Lọc gói cài đặt theo tên hoặc định dạng" placeholder="Lọc theo định dạng (.deb, .run, .tar.gz)...">
+              <span class="panel-meta" id="asset-visible-count">Hiển thị 4 tệp</span>
+            </div>
+
+            <div class="table-wrap">
+              <table class="resp-table" aria-label="Danh sách tệp cài đặt">
+                <thead>
+                  <tr>
+                    <th>Tệp phát hành</th>
+                    <th>Nền tảng</th>
+                    <th>SHA-256</th>
+                    <th class="n">Dung lượng</th>
+                    <th class="n">Lượt tải</th>
+                    <th class="n">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="assets-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <aside class="panel span-4" aria-labelledby="chart-heading">
+            <div class="panel-head">
+              <h2 id="chart-heading">Phân bổ dung lượng gói</h2>
+              <span class="panel-meta" id="chart-unit-label">Đơn vị: MB</span>
+            </div>
+            <div class="chart-box" id="size-chart"></div>
+            <div class="kv-list" id="chart-caption-list"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 2: Version History -->
+      <section id="view-history" class="stack hidden" role="tabpanel">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Tất cả phiên bản đã phát hành</h2>
+            <span class="panel-meta" id="history-total-meta">1 phiên bản</span>
+          </div>
+          <div class="table-wrap">
+            <table class="resp-table" aria-label="Lịch sử các bản phát hành">
+              <thead>
+                <tr>
+                  <th>Phiên bản</th>
+                  <th>Tóm tắt thay đổi</th>
+                  <th>Ngày đăng</th>
+                  <th class="n">Số gói</th>
+                  <th class="n">Tổng dung lượng</th>
+                  <th class="n">Lượt tải</th>
+                  <th class="n">Xem</th>
+                </tr>
+              </thead>
+              <tbody id="history-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: Release-Only Architecture & Publish Workflow -->
+      <section id="view-publish" class="stack hidden" role="tabpanel">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Mô hình nối Repo Git trắng chuyên phát hành Binary</h2>
+            <span class="panel-meta">Ẩn hoàn toàn mã nguồn gốc</span>
+          </div>
+
+          <div class="flow-steps">
+            <div class="flow-step">
+              <h3>Kho Private chứa Source Code</h3>
+              <p>Mã nguồn Rust (<span class="mono">src/*.rs</span>, <span class="mono">Cargo.toml</span>) nằm hoàn toàn trong kho Private. Đồng nghiệp hoặc người ngoài không cần quyền truy cập vào kho này.</p>
+            </div>
+            <div class="flow-step">
+              <h3>Đóng gói thuần Binary &amp; Kiểm duyệt</h3>
+              <p>Script <span class="mono">publish-release.sh</span> biên dịch bản release đã strip symbol, quét chặn mọi tệp <span class="mono">.rs/.toml</span> và sinh bảng mã băm <span class="mono">SHA256SUMS.txt</span>.</p>
+            </div>
+            <div class="flow-step">
+              <h3>Kho Public trắng chỉ nhận Output</h3>
+              <p>Đẩy gói <span class="mono">.deb</span>, <span class="mono">.run</span>, <span class="mono">.tar.gz</span> kèm changelog gọn sang <span class="mono" id="publish-target-repo">shaikowannasleep/Korf</span> để anh em tải hoặc dán link vào cổng này.</p>
+            </div>
+          </div>
+
+          <div class="kv-list" style="margin-top: 20px;">
+            <div class="kv-row">
+              <span class="kv-key">Đẩy bản release mới từ máy dev</span>
+              <span class="kv-val mono">bash installer/publish-release.sh v0.1.1 "Nội dung changelog gọn"</span>
+            </div>
+            <div class="kv-row">
+              <span class="kv-key">Chia sẻ trực tiếp cho đồng nghiệp</span>
+              <span class="kv-val mono" id="share-direct-url">https://shaikowannasleep.github.io/Korf/?repo=shaikowannasleep/Korf</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="charts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
