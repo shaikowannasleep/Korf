@@ -15,60 +15,59 @@
     {
       slug: 'shaikowannasleep/Korf',
       label: 'Korf',
-      tag: 'v0.1.0',
+      tag: 'v0.2.0',
       binaryOnly: true,
     },
   ];
 
-  // Real verified snapshot of shaikowannasleep/Korf v0.1.0 (used immediately & as offline/rate-limit fallback)
+  // Real verified snapshot of shaikowannasleep/Korf v0.2.0 (used immediately & as offline/rate-limit fallback)
   const SEED_RELEASES = {
     'shaikowannasleep/Korf': [
       {
-        tag_name: 'v0.1.0',
-        name: 'Korf v0.1.0',
+        tag_name: 'v0.2.0',
+        name: 'Korf v0.2.0',
         prerelease: false,
         draft: false,
-        published_at: '2026-12-22T09:50:00Z',
-        html_url: 'https://github.com/shaikowannasleep/Korf/releases/tag/v0.1.0',
+        published_at: '2026-12-23T10:50:00Z',
+        html_url: 'https://github.com/shaikowannasleep/Korf/releases/tag/v0.2.0',
         author: { login: 'shaikowannasleep' },
         body: [
-          '### Thông báo đổi tên & Thay đổi nổi bật',
-          '- Đổi tên ứng dụng và gói cài đặt chính thức sang **Korf** (lệnh chạy `korf`, cấu hình tự chuyển về `~/.config/korf/`).',
-          '- Giao diện chia đôi Side-by-Side Diff mượt mà với thanh cuộn ngang và đối chiếu hình ảnh trực quan.',
-          '- Sửa lỗi chồng chữ ở các cửa sổ nổi: Blame, File History, Interactive Rebase và Reflog.',
-          '- Hỗ trợ gom thư mục đơn cấp trong cây tệp, hiển thị tên tệp UTF-8 tiếng Việt / CJK chuẩn xác.',
-          '- Quản lý nhiều tài khoản Git ngay trong Preferences và hỗ trợ Gravatar, kéo-thả sắp xếp commit khi Rebase.',
-          '- Gói cài đặt `.deb` và `.run` thuần binary (đã strip, không kèm mã nguồn, khởi chạy tức thì trên Ubuntu/Debian x86_64).',
+          '### Hỗ trợ kho APT chính thức & Cập nhật liền mạch',
+          '- Hỗ trợ cập nhật chuẩn Ubuntu/Debian qua `sudo apt update && sudo apt install --only-upgrade -y korf` (hoặc `sudo apt upgrade`).',
+          '- Nâng cấp tự động từ bản cũ: chạy lệnh cài lần đầu sẽ tự gỡ gói tên cũ, giữ nguyên toàn bộ cấu hình tại `~/.config/korf/`.',
+          '- Tích hợp `Help -> Check for Updates...` ngay trong ứng dụng Korf.',
+          '- Giao diện chia đôi Side-by-Side Diff mượt mà, sửa lỗi chồng chữ ở Blame, File History, Interactive Rebase và Reflog.',
+          '- Gói cài đặt `.deb` và `.run` thuần binary đã ký chữ ký GPG (không kèm mã nguồn).',
         ].join('\n'),
         checksums: {
-          'korf_0.1.0_amd64.deb': '208f0044036fb3c73f66de971151f2220125c880594ef100a9c5bcd159575305',
-          'korf-installer.run': '32909bfe07c2b8ad7c3fb4a02539c933ad1fa7653ebc121b576a9dfd65cc251f',
-          'korf-ubuntu-x86_64.tar.gz': '92788d4895ef7012d20bf0564ec80566038d66afc48cdcdb84c8d34a4cf26fa6',
+          'korf_0.2.0_amd64.deb': 'f61cac842453b03ae34a11e96a18bf498fe83b2d32601d801bf14772f20bfd9b',
+          'korf-installer.run': '821c79c32d1ccf207d5511d5aaf97416a4c0ecf1e4be4e5b09045ff8135b8e64',
+          'korf-ubuntu-x86_64.tar.gz': '125933ffd4cd84aad5544933519a4eb74340f7760ce3b1ed25d47483cf56eef4',
         },
         assets: [
           {
-            name: 'korf_0.1.0_amd64.deb',
-            size: 4754028,
+            name: 'korf_0.2.0_amd64.deb',
+            size: 5587850,
             download_count: 0,
-            browser_download_url: 'https://github.com/shaikowannasleep/Korf/releases/download/v0.1.0/korf_0.1.0_amd64.deb',
+            browser_download_url: 'https://github.com/shaikowannasleep/Korf/releases/download/v0.2.0/korf_0.2.0_amd64.deb',
           },
           {
             name: 'korf-installer.run',
-            size: 6074344,
+            size: 7128583,
             download_count: 0,
-            browser_download_url: 'https://github.com/shaikowannasleep/Korf/releases/download/v0.1.0/korf-installer.run',
+            browser_download_url: 'https://github.com/shaikowannasleep/Korf/releases/download/v0.2.0/korf-installer.run',
           },
           {
             name: 'korf-ubuntu-x86_64.tar.gz',
-            size: 6071157,
+            size: 7125071,
             download_count: 0,
-            browser_download_url: 'https://github.com/shaikowannasleep/Korf/releases/download/v0.1.0/korf-ubuntu-x86_64.tar.gz',
+            browser_download_url: 'https://github.com/shaikowannasleep/Korf/releases/download/v0.2.0/korf-ubuntu-x86_64.tar.gz',
           },
           {
             name: 'SHA256SUMS.txt',
             size: 264,
             download_count: 0,
-            browser_download_url: 'https://github.com/shaikowannasleep/Korf/releases/download/v0.1.0/SHA256SUMS.txt',
+            browser_download_url: 'https://github.com/shaikowannasleep/Korf/releases/download/v0.2.0/SHA256SUMS.txt',
           },
         ],
       },
@@ -79,13 +78,13 @@
   (() => {
     const rel = SEED_RELEASES[DEFAULT_REPO][0];
     const totalBytes = rel.assets.reduce((acc, a) => acc + a.size, 0);
-    console.assert(totalBytes === 16899793, 'Seed release byte total must reconcile with asset rows');
+    console.assert(totalBytes === 19841768, 'Seed release byte total must reconcile with asset rows');
   })();
 
   const state = {
     repo: DEFAULT_REPO,
     releases: SEED_RELEASES[DEFAULT_REPO],
-    selectedTag: 'v0.1.0',
+    selectedTag: 'v0.2.0',
     activeTab: 'overview',
     cmdMode: 'deb',
     assetFilter: '',
@@ -314,15 +313,16 @@
       }
       return rec ? `curl -fLO ${rec.browser_download_url}` : `gh release view --repo ${state.repo}`;
     }
-    // SHA-256 verification command
-    const sums = rel && (rel.assets || []).find((a) => /sha256/i.test(a.name));
-    if (sums && rec) {
-      return `curl -fsSLO ${sums.browser_download_url} && sha256sum -c ${sums.name} --ignore-missing`;
+    if (state.cmdMode === 'apt') {
+      if (state.repo.toLowerCase() === DEFAULT_REPO.toLowerCase()) {
+        return 'sudo apt update && sudo apt install --only-upgrade -y korf';
+      }
+      if (rec && rec.name.endsWith('.deb')) {
+        const pkgName = rec.name.split('_')[0];
+        return `sudo apt update && sudo apt install --only-upgrade -y ${pkgName}`;
+      }
+      return `gh release download --repo ${state.repo}`;
     }
-    if (rec) {
-      return `sha256sum ${rec.name}`;
-    }
-    return 'sha256sum -c SHA256SUMS.txt';
   }
 
   function loadRecents() {

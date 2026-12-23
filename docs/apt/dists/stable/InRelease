@@ -1,0 +1,35 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Architectures: amd64
+Codename: stable
+Components: main
+Date: Wed, 23 Dec 2026 10:53:57 +0000
+Description: Korf Official Binary APT Repository
+Label: Korf
+Origin: Korf
+Suite: stable
+MD5Sum:
+ 757b161fd243f66818904a044f9ce658              181 Release
+ 9e85d6cccc75e8f5dd739aebc559a472              505 main/binary-amd64/Packages
+ 9b6e69a7244868ba388b375fecf3b8a8              401 main/binary-amd64/Packages.gz
+SHA1:
+ 1a388caf718274fe4575c0b2e8b3e058e8db2370              181 Release
+ 7158de29e283514c9807451b4493fc8b1f944658              505 main/binary-amd64/Packages
+ 39ee5c0fad16412d834f061d6ea02c8cddd7a819              401 main/binary-amd64/Packages.gz
+SHA256:
+ adb1ec112ef90283752e34765edd5d2d30cc04436a845f4fa4ff843d772df89a              181 Release
+ f3af5faef08b2f21808794d47e5b404dfb7449665139ed577e31b52792b6a911              505 main/binary-amd64/Packages
+ e73f2aa98f63b5b5b7dd019ba3f032b0cdc2c0af51084ca45127423422661bdd              401 main/binary-amd64/Packages.gz
+SHA512:
+ ec9a259dc68e8290d1fdc55d31931f538d0a523464101f86ad506e8953061c30a2fb6032d1151561763fc2dc8730478d4544f8d2b23ec86d6cb99c222d3524da              181 Release
+ 388e0256283eeeb3f6f162efd8d883f7b1068612b736b0a4512d934e65fcfc99950c7217394d498f07f434d4ebf545aad67a40b681f29319a3a61602cdf2f9bd              505 main/binary-amd64/Packages
+ ab19caea52b99f2a78052442c3195b60c675901e64ca03f87968852ffc4540ce858ac98d86a8c07885660942c6ed13b23945fe1d8a03618168f03834f6e40ee1              401 main/binary-amd64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iJYEARYKAD4WIQQ6aBxY+OdhAzPxBlg+TZg2Fyl0GAUCayuoRSAca29yZkBzaGFp
+a293YW5uYXNsZWVwLmdpdGh1Yi5pbwAKCRA+TZg2Fyl0GNXZAP9ur2eVbxlf3a5B
+iQi+s5kKwBpUGqqBWmEdqIEOZb4GBAD/QBH5nH3/PvWtu3c4nr36NX3E9bXk3vK5
+lRtFzxhr/QA=
+=rnpf
+-----END PGP SIGNATURE-----

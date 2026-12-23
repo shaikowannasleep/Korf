@@ -1,0 +1,17 @@
+Package: korf
+Version: 0.2.0
+Architecture: amd64
+Maintainer: shaikowannasleep <noreply@github.com>
+Depends: git, libc6
+Recommends: git-lfs
+Conflicts: fork-linux
+Replaces: fork-linux
+Filename: pool/main/korf_0.2.0_amd64.deb
+Size: 5587858
+MD5sum: 4f7cc953ba18e083cf581d5e1ea5dadd
+SHA1: 548144f1c537c7cd333a17cc1c4897083f6b67b2
+SHA256: 61e74c475d96aa712594d1fb8ef849487e1330fdc8dbbb4c8dfc28a106dad892
+Section: devel
+Priority: optional
+Description: Korf — Fast Git client for Linux, written in Rust (egui)
+

@@ -73,7 +73,7 @@
     <main class="sheet" id="main-sheet">
       <!-- Notice Banner -->
       <div class="notice-bar" style="margin-bottom: 16px;">
-        <span><strong>Thông báo đổi tên chính thức:</strong> Dự án nay mang tên <strong>Korf</strong> (lệnh chạy <span class="mono">korf</span>). Mọi bản phát hành từ nay được đăng tại <span class="mono">shaikowannasleep/Korf</span>.</span>
+        <span><strong>Đã hỗ trợ kho APT chính thức:</strong> Cài lần đầu bằng lệnh bên dưới để đăng ký APT, từ bản sau chỉ cần gõ <span class="mono">sudo apt update &amp;&amp; sudo apt install --only-upgrade korf</span> (hoặc <span class="mono">sudo apt upgrade</span>).</span>
       </div>
       <!-- Error / Status Banner -->
       <div id="status-banner" class="hidden" style="margin-bottom: 16px;"></div>
@@ -83,10 +83,10 @@
         <div class="title-main">
           <div class="title-head">
             <h1 id="page-title">shaikowannasleep/Korf</h1>
-            <span class="pill pos" id="release-tag-pill">v0.1.0 · Mới nhất</span>
+            <span class="pill pos" id="release-tag-pill">v0.2.0 · Mới nhất</span>
             <span class="pill" id="source-shield-pill">Chỉ Binary · Ẩn Source</span>
           </div>
-          <p class="title-sub" id="page-finding">Gói cài đặt Korf biên dịch sẵn cho Ubuntu/Debian x86_64, không đính kèm mã nguồn.</p>
+          <p class="title-sub" id="page-finding">Gói cài đặt Korf biên dịch sẵn cho Ubuntu/Debian x86_64, hỗ trợ cập nhật tự động qua APT.</p>
         </div>
 
         <div class="title-actions">
@@ -95,7 +95,7 @@
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true">
               <path d="M8 2.5v7.5m0 0L5 7m3 3 3-3M3 12.5h10" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <span id="primary-download-label">Tải korf_0.1.0_amd64.deb (4,5 MB)</span>
+            <span id="primary-download-label">Tải korf_0.2.0_amd64.deb (5,33 MB)</span>
           </a>
         </div>
       </div>
@@ -113,13 +113,13 @@
         <div class="kpis" aria-label="Thông số bản phát hành hiện tại">
           <div class="kpi">
             <div class="kpi-label">Phiên bản đang chọn</div>
-            <div class="kpi-value lead mono" id="kpi-version">v0.1.0</div>
+            <div class="kpi-value lead mono" id="kpi-version">v0.2.0</div>
             <div class="kpi-sub" id="kpi-published">Phát hành hôm nay · kênh ổn định</div>
           </div>
           <div class="kpi">
             <div class="kpi-label">Dung lượng gói khuyên dùng</div>
-            <div class="kpi-value num" id="kpi-size">4,53<span class="kpi-unit">MB</span></div>
-            <div class="kpi-sub" id="kpi-size-sub">korf_0.1.0_amd64.deb</div>
+            <div class="kpi-value num" id="kpi-size">5,33<span class="kpi-unit">MB</span></div>
+            <div class="kpi-sub" id="kpi-size-sub">korf_0.2.0_amd64.deb</div>
           </div>
           <div class="kpi">
             <div class="kpi-label">Gói tệp đính kèm</div>
@@ -155,9 +155,9 @@
 
             <div class="cmd-block">
               <div class="segmented" role="group" aria-label="Phương thức cài đặt">
-                <button type="button" data-cmd-mode="deb" aria-pressed="true">Hệ thống (.deb)</button>
-                <button type="button" data-cmd-mode="user" aria-pressed="false">User (~/.local)</button>
-                <button type="button" data-cmd-mode="verify" aria-pressed="false">SHA-256</button>
+                <button type="button" data-cmd-mode="deb" aria-pressed="true">Cài lần đầu</button>
+                <button type="button" data-cmd-mode="apt" aria-pressed="false">APT Update</button>
+                <button type="button" data-cmd-mode="user" aria-pressed="false">User</button>
               </div>
 
               <div class="cmd-box">
